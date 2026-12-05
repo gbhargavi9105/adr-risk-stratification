@@ -35,7 +35,7 @@ if st.button("Estimate risk"):
                          "sex": sex, "country": country, "occp_cod": occp, "ps_drug": drug, "route": route}])
     row = row[list(pipe.feature_names_in_)]
     p = pipe.predict_proba(row)[0, 1]
-    st.metric("Estimated probability of a severe outcome", f"{p:.1%}")
+    st.metric("Relative risk score (not a calibrated probability)", f"{p:.1%}")
     Xt = pd.DataFrame(pre.transform(row), columns=pre.get_feature_names_out())
     sv = explainer(Xt)
     shap.plots.waterfall(sv[0], max_display=10, show=False)
